@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "test": "node --test test/*.test.mjs",
     "sync:plants": "node scripts/sync-plant-db.mjs && node scripts/build-island.mjs",
+    "sync:silhouettes": "node scripts/sync-silhouettes.mjs",
     "build:island": "node scripts/build-island.mjs",
     "check:plants": "node scripts/check-plant-db-fresh.mjs",
     "audit:plants": "node scripts/publish-audit.mjs",

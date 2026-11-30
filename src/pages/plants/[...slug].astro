@@ -9,6 +9,15 @@ import { hizGuidance, ignSourceLabel } from '../../lib/publish-gate.js';
 import imageIndex from '../../../data/images.public.json';
 import { ROLE_LABEL, creditLine, imagesBySpecies } from '../../lib/image-gate.js';
 
+// Drawn by the plant database's scripts/silhouette.py — the same code that draws
+// the planting schedule — from this repo's own plants.public.json, and inlined so
+// the drawing takes the page's colour. See scripts/sync-silhouettes.mjs.
+const silhouettes = import.meta.glob('../../../data/silhouettes/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
 export function getStaticPaths() {
   return plants.map((plant) => ({
     params: { slug: plant.slug },
@@ -46,6 +55,8 @@ const fieldLine = (img) => {
   if (site.aspect) bits.push(`${site.aspect} aspect`);
   return bits.join(' · ');
 };
+
+const silhouette = silhouettes[`../../../data/silhouettes/${p.slug}.svg`] ?? null;
 
 const hiz = hizGuidance(p);
 const ignSource = ignSourceLabel(p.ignSrc);
@@ -219,6 +230,16 @@ const facts = [
 
     <section>
       <h2>At a glance</h2>
+      {silhouette && (
+        <figure class="form">
+          <div class="form-drawing" set:html={silhouette} />
+          <figcaption>
+            <span class="role">Mature form</span>
+            <span>{ft(p.htMax)} tall &middot; {ft(p.spMax)} wide</span>
+            <span class="field">A drawing of the species' habit and leaf, not a portrait of one plant</span>
+          </figcaption>
+        </figure>
+      )}
       <dl class="facts">
         {facts.map(([k, v]) => (
           <div class="fact">
@@ -386,6 +407,26 @@ const facts = [
     margin-bottom: 0;
     padding-top: 0.8em;
     border-top: 1px solid var(--line);
+  }
+
+  .form { margin-bottom: 1.4rem; }
+  .form-drawing {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 1.2rem 1rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--sand-light);
+    color: var(--juniper);
+  }
+  /* The drawing is injected markup, so the scoped selector cannot reach it. */
+  .form-drawing :global(svg) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 15rem;
   }
 
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: 0; }
