@@ -15,6 +15,10 @@
 // one: a silhouette is geometry made from a name and two dimensions that are
 // already public, so nothing here can carry a withheld rating or a photograph.
 //
+// `npm run sync:plants` runs this as its last step, because a new species or a
+// changed size needs a new drawing and the build refuses a stale one. It can still
+// be run alone, after a change to the drawing code and nothing else.
+//
 // The files are committed, because Cloudflare builds from GitHub and has no Python
 // and no database. They are inlined into the page rather than served as images, so
 // they take the page's own colour (`currentColor`) in light and dark.

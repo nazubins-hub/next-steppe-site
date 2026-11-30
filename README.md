@@ -85,7 +85,8 @@ still says *something was deliberately withheld here* — it just never says wha
 value was.
 
 ```bash
-npm run sync:plants     # re-derive data/plants.public.json + the UI template
+npm run sync:plants     # re-derive data/plants.public.json + the UI template, then redraw the silhouettes
+npm run sync:silhouettes  # redraw the silhouettes alone, after a change to the drawing code
 npm run check:plants    # fail if the data no longer matches source × gate
 npm run audit:plants    # review what the database's rules flag before publishing
 ```
@@ -102,7 +103,30 @@ When the database repo is absent the third check is skipped and the build procee
 the first two still run. Point `PLANT_DB_PATH` at another checkout to sync elsewhere.
 
 **Never edit `data/plants.public.json` or `src/components/XericPlantDB.template.jsx`
-directly** — both are derived. Change the database, or the gate, then re-sync.
+directly**, nor anything in `data/silhouettes/` or `public/silhouettes/` — all are derived. Change the database, or the gate, then re-sync.
+
+### Species silhouettes
+
+Every species has a side-on drawing of its mature form. The drawing code is not here:
+it is `scripts/silhouette.py` in the plant database, the same code that draws the
+planting schedule a client receives. `sync:silhouettes` asks it to draw from this
+repo's own `data/plants.public.json`, so the drawing and the height and spread printed
+beside it always describe the same plant, and nothing withheld can ride along.
+
+| written to | used by | drawn as |
+|---|---|---|
+| `data/silhouettes/` | each species page, inlined so it takes the page's colour | 260 px, `currentColor`, with a ground line |
+| `public/silhouettes/` | the plant browser's cards, as lazy-loaded images | 90 px, fixed green, fewer and larger leaves |
+
+`data/.silhouette-sync.json` records the database commit that drew them, the hash of
+the species list they were drawn from and a hash of every file.
+`test/silhouettes.test.mjs` runs before every build and fails if the species list has
+changed since, if a species has no drawing, if a file was edited by hand, or if a
+drawing contains anything but inert markup. Cloudflare has no Python and no database,
+which is why the files are committed.
+
+`sync:plants` ends by running `sync:silhouettes`, so one command covers a database
+change. Both need `PLANT_DB_PATH`.
 
 `audit:plants` reads the **database**, not the site data, and refuses to run without
 it. It reports on exactly the fields the gate removes, so auditing the shipped file
