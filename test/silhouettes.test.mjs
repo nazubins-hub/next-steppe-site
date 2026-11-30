@@ -33,9 +33,22 @@ describe('silhouettes', () => {
     }
   });
 
+  it('exist as card drawings for every published species, unedited', () => {
+    const recorded = new Map(manifest.cards.map((f) => [f.file, f.sha256]));
+    for (const p of plants) {
+      const file = `${p.slug}.svg`;
+      assert.ok(recorded.has(file), `no card silhouette for ${p.slug}`);
+      assert.equal(sha(read(`public/silhouettes/${file}`)), recorded.get(file), `${file} was edited by hand`);
+    }
+  });
+
   it('are inert markup', () => {
-    for (const { file } of manifest.files) {
-      const svg = read(`data/silhouettes/${file}`);
+    const all = [
+      ...manifest.files.map((f) => `data/silhouettes/${f.file}`),
+      ...manifest.cards.map((f) => `public/silhouettes/${f.file}`),
+    ];
+    for (const file of all) {
+      const svg = read(file);
       assert.ok(svg.startsWith('<svg '), file);
       assert.doesNotMatch(svg, /<script|<foreignObject|\son\w+=|href="(?!#)/i, file);
     }

@@ -45,6 +45,13 @@ import { useState, useMemo, useRef, useEffect, Fragment } from "react";
 
 /* __SITERULES__ */
 
+/* Where the species silhouettes are served, or null. The drawings come from
+   scripts/silhouette.py; a host that has exported them (the website) fills this
+   placeholder with a base path, and each card then shows <base>/<slug>.svg.
+   Left alone it is a comment and the value is null, so the standalone view,
+   which has no such files, draws nothing rather than 115 broken images. */
+const SILHOUETTES = (/* __SILHOUETTES__ */ null);
+
 /* ═══════════════════════ STYLE TOKENS ═══════════════════════ */
 const C = {
   bg:"#f5efe2", sidebar:"#ebe2ce", card:"#fffdf7", border:"#d3c4a6",
@@ -2775,6 +2782,11 @@ export default function XericPlantDB() {
               <div style={{fontSize:11, color:C.muted, fontStyle:"italic", fontFamily:"Georgia,serif", marginTop:1}}>{p.sci}</div>
               {p.syn && <div style={{fontSize:9.5, color:C.muted, marginTop:2, opacity:0.8}}>syn. {p.syn}</div>}
             </div>
+            {SILHOUETTES && p.slug && (
+              <img src={`${SILHOUETTES}/${p.slug}.svg`} alt="" aria-hidden="true" loading="lazy" decoding="async"
+                title={`Mature form: ${ft(p.htMax)} tall, ${ft(p.spMax)} wide`}
+                style={{flexShrink:0, marginLeft:"auto", width:58, height:46, objectFit:"contain", objectPosition:"bottom"}} />
+            )}
             <div style={{flexShrink:0, textAlign:"right"}}>
               {p.ps && <div style={{fontSize:9, color:C.primary, fontWeight:700, marginBottom:2}}>PLANT SELECT®</div>}
               {!p.native && <div style={{fontSize:9.5, color:C.muted, background:"#eee", padding:"1px 5px", borderRadius:3, display:"inline-block"}}>non-native</div>}

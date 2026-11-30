@@ -122,7 +122,15 @@ const out = withPlants.replace(
   `const SITE_RULES = Object.freeze(${JSON.stringify(siteRules)});`,
 );
 
-writeFileSync(join(SITE_ROOT, ISLAND_OUT), out);
+/* ── Silhouettes on the cards ──────────────────────────────────────────────
+   The template shows <base>/<slug>.svg on each card when this placeholder is
+   filled, and nothing when it is not. scripts/sync-silhouettes.mjs writes those
+   files to public/silhouettes/; a template from before the placeholder existed
+   simply has no cards to fill, which is not an error. */
+const SILHOUETTES_PLACEHOLDER = '/* __SILHOUETTES__ */';
+const island = out.replace(SILHOUETTES_PLACEHOLDER, '"/silhouettes" ||');
+
+writeFileSync(join(SITE_ROOT, ISLAND_OUT), island);
 
 const counts = withheldCounts(gated);
 console.log(

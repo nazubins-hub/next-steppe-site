@@ -2512,6 +2512,13 @@
     "sociability": 4,
     "sociabilitySrc": "rule",
     "spreadHabit": "mat-forming",
+    "look": "A ground-hugging mat of tiny narrow grey-green leaves on creeping woody stems, covered in early summer by short sprays of small tubular lavender-blue flowers.",
+    "lookSrc": "drafted",
+    "swatch": {
+      "flower": "#8478cf",
+      "foliage": "#8a9878"
+    },
+    "swatchSrc": "drafted",
     "ignWithheld": false,
     "cultureWithheld": false,
     "slug": "penstemon-caespitosus"
@@ -4805,6 +4812,13 @@
     "sociability": 4,
     "sociabilitySrc": "rule",
     "spreadHabit": "mat-forming",
+    "look": "A low, dense carpet of tiny rounded dark-green aromatic leaves on wiry creeping stems, smothered in summer by small rosy-purple flower heads.",
+    "lookSrc": "drafted",
+    "swatch": {
+      "flower": "#a8679f",
+      "foliage": "#4f6b3e"
+    },
+    "swatchSrc": "drafted",
     "ignWithheld": false,
     "cultureWithheld": false,
     "slug": "thymus-serpyllum"
@@ -4848,6 +4862,13 @@
     "layer": "groundcover",
     "layerSrc": "rule",
     "lifespan": "perennial",
+    "look": "A low spreading mat of fleshy, finger-like bright-green succulent leaves, covered in summer by shiny many-petalled magenta-purple daisy flowers.",
+    "lookSrc": "drafted",
+    "swatch": {
+      "flower": "#c2307f",
+      "foliage": "#6f9a4a"
+    },
+    "swatchSrc": "drafted",
     "ignWithheld": false,
     "cultureWithheld": false,
     "slug": "delosperma-cooperi"
@@ -5582,6 +5603,11 @@
     "lifespan": "perennial",
     "look": "A dense evergreen tussock of fine grassy dark-green leaves, with round pink globe flowers held on slender wiry stems above it.",
     "lookSrc": "drafted",
+    "swatch": {
+      "flower": "#d9729f",
+      "foliage": "#4b6b3f"
+    },
+    "swatchSrc": "drafted",
     "ignWithheld": false,
     "cultureWithheld": false,
     "slug": "armeria-maritima"

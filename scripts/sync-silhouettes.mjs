@@ -25,6 +25,11 @@ import { join } from 'node:path';
 import { NO_DB_PATH, PUBLIC_DATA, SITE_ROOT, dbCommit, dbPath, hashFile, sha256 } from './plant-db-common.mjs';
 
 export const SILHOUETTE_DIR = 'data/silhouettes';
+// Small, simpler drawings for the plant browser's cards. Those are <img>, loaded
+// lazily as cards scroll into view, so they cannot take the page's colour and
+// carry the site's --juniper as a literal instead.
+export const CARD_DIR = 'public/silhouettes';
+const CARD_COLOUR = '#3C4A3C';
 export const SILHOUETTE_MANIFEST = 'data/.silhouette-sync.json';
 const DRAWN_BY = ['scripts/silhouette.py', 'scripts/sketch.py'];
 
@@ -53,8 +58,18 @@ execFileSync(
   { stdio: ['ignore', 'pipe', 'inherit'] },
 );
 
+const cards = join(SITE_ROOT, CARD_DIR);
+rmSync(cards, { recursive: true, force: true });
+mkdirSync(cards, { recursive: true });
+execFileSync(
+  python,
+  [script, 'export', '--plants', plantsPath, '--out', cards, '--colour', CARD_COLOUR, '--size', '90', '--coarse', '1.8'],
+  { stdio: ['ignore', 'pipe', 'inherit'] },
+);
+
 // index.json is the exporter's own listing; the manifest below replaces it.
 rmSync(join(out, 'index.json'), { force: true });
+rmSync(join(cards, 'index.json'), { force: true });
 
 const plants = JSON.parse(readFileSync(plantsPath, 'utf8'));
 const files = readdirSync(out).filter((f) => f.endsWith('.svg')).sort();
@@ -66,8 +81,14 @@ if (missing.length) {
 
 // A drawing is inlined into the page, so it is checked for what an inlined SVG must
 // never carry. The exporter emits paths and <use> of its own ids and nothing else.
-for (const f of files) {
-  const svg = readFileSync(join(out, f), 'utf8');
+const cardFiles = readdirSync(cards).filter((f) => f.endsWith('.svg')).sort();
+if (cardFiles.join() !== files.join()) {
+  console.error('  the card drawings and the page drawings are not the same set of species.');
+  process.exit(1);
+}
+
+for (const [dir, f] of [...files.map((f) => [out, f]), ...cardFiles.map((f) => [cards, f])]) {
+  const svg = readFileSync(join(dir, f), 'utf8');
   if (/<script|<foreignObject|\son\w+=|href="(?!#)/i.test(svg)) {
     console.error(`  REFUSING ${f}: it carries script, a foreign object or an outside reference.`);
     process.exit(1);
@@ -86,6 +107,7 @@ writeFileSync(
       // what they were drawn from — detects plants.public.json moving without a redraw
       plantsSha: sha256(readFileSync(plantsPath, 'utf8')),
       files: files.map((f) => ({ file: f, sha256: hashFile(join(out, f)) })),
+      cards: cardFiles.map((f) => ({ file: f, sha256: hashFile(join(cards, f)) })),
     },
     null,
     2,
@@ -93,4 +115,6 @@ writeFileSync(
 );
 
 const kb = files.reduce((n, f) => n + readFileSync(join(out, f)).length, 0) / 1024;
+const cardKb = cardFiles.reduce((n, f) => n + readFileSync(join(cards, f)).length, 0) / 1024;
+console.log(`  ${cardFiles.length} card silhouettes -> ${CARD_DIR}/  ${cardKb.toFixed(0)} KB`);
 console.log(`  ${files.length} silhouettes -> ${SILHOUETTE_DIR}/  ${kb.toFixed(0)} KB, drawn at ${dbCommit(root) ?? 'unknown commit'}`);
