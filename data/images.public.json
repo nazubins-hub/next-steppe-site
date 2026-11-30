@@ -1307,6 +1307,37 @@
       }
     },
     {
+      "id": "gaillardia-x-grandiflora--flower--001",
+      "speciesId": 116,
+      "sci": "Gaillardia x grandiflora",
+      "role": "flower",
+      "tier": 1,
+      "status": "active",
+      "season": "summer",
+      "credit": "Next Steppe",
+      "license": "own",
+      "licenseUrl": null,
+      "sourceUrl": "",
+      "idVerification": "own-field",
+      "capturedAt": "2026-08-20",
+      "elevationFt": 5716,
+      "site": {
+        "context": "cultivated"
+      },
+      "derivatives": {
+        "thumb": {
+          "src": "/plants/gaillardia-x-grandiflora--flower--001/thumb.webp",
+          "width": 400,
+          "height": 533
+        },
+        "card": {
+          "src": "/plants/gaillardia-x-grandiflora--flower--001/card.webp",
+          "width": 800,
+          "height": 1067
+        }
+      }
+    },
+    {
       "id": "geranium-caespitosum--habit--002",
       "speciesId": 108,
       "sci": "Geranium caespitosum",
