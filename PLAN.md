@@ -19,47 +19,30 @@ npm run build        # check:plants + island build + tests, then astro build and
 PLANT_DB_PATH=~/Documents/NextSteppe/plant-system npm run check:plants   # data matches source and gate
 PLANT_DB_PATH=~/Documents/NextSteppe/plant-system npm run sync:plants    # re-derive data and silhouettes
 ```
-**At audit: `npm test` passed (67/67) and `check:plants` reported fresh. A full `npm run build` was not run.**
+**At audit: `npm test` passed (67/67) and `check:plants` reported fresh. A full `npm run build` ran clean later
+the same day (132 pages) after `dist/` was deleted and rebuilt.**
 **Pushing `main` deploys to production immediately.** Any other branch builds without deploying.
 
 ## Next up (max 5, in order)
 1. **Correct the stale README sections.** Why: "Known gaps" says there are no plant images and that
-   `astro.config.mjs` still points at example.com; the site ships 106 images and the config already names the
+   `astro.config.mjs` still points at example.com; the site ships 107 images and the config already names the
    real domain. "Content" says the portfolio has no routes, but `/projects` is live with two entries. The
-   intro says 100 species and 41 estimates; the data has 115 species. | Files: `README.md` ("The plant
+   intro says 100 species and 41 estimates; the data has 116 species. | Files: `README.md` ("The plant
    database", "Content", "Known gaps") | Done when: every count in the README matches
    `data/plants.public.json` and `data/images.public.json`, and Content describes `src/pages/projects/` and
    `src/content/portfolio/`.
 2. **Re-sync after the database's next data change.** Why: the site was last synced at plant-system
-   `d98deea`; later commits there changed drawing code and docs only, so nothing is owed today. | Files:
+   `2b82cc1` on 2026-11-30 (species #116 added), so nothing is owed today. | Files:
    `data/plants.public.json`, `data/images.public.json`, `data/silhouettes/`, `public/silhouettes/` (all
    derived) | Done when: `check:plants` reports fresh after the sync and `npm test` passes. Run `build.py`
    in plant-system first, and only sync from a clean main checkout of it.
-3. **Clear numbered duplicates from `dist/` once approved.** Why: 226 entries named like `<slug> 2` and
-   `<slug> 3` sit in the ignored build output. They are not deployed (Cloudflare builds from GitHub) but
-   they confuse local `dev:worker` runs. | Files: `dist/` | Done when: `find dist -name '* [0-9]'` is empty
-   after a fresh `npm run build`. Needs Nicholas's go-ahead; see Open decisions.
 
 ## Open decisions
-- **Delete `dist/` and rebuild?** Options: remove the whole ignored folder and run `npm run build`, or
-  compare and remove only the numbered copies. Recommendation: remove the folder; it is regenerated.
-- **Delete merged branches?** Ten local and four remote branches are fully merged into `main` and older
-  than 30 days except `marketing-pages` (2026-11-05). Recommendation: delete all of the merged ones.
-  Local: `analysis-radius-15m`, `map-tile-grid-and-house-envelope`, `map-tile-salvage-slow-renders`,
-  `next-steppe-launch`, `studio`, `sync/high-elevation-palettes`, `sync/plant-db-2026-10-06`,
-  `wheel-one-gesture-one-level`, `xeriscape-header-seo`, `marketing-pages`. Remote: `origin/studio`,
-  `origin/map-tile-grid-and-house-envelope`, `origin/sync/high-elevation-palettes`,
-  `origin/sync/plant-db-2026-10-06`.
-- **Two unmerged remote branches that are not this project.** `origin/claude/bose-soundbar-control-app-cjpjg0`
-  (2026-07-15, a soundbar remote app) and `origin/cloudflare/workers-autoconfig` (2026-07-11, superseded by
-  `wrangler.jsonc`). This repo is public. Recommendation: delete both from the remote; save the soundbar
-  commit elsewhere first if it is wanted.
 - **Does this repo want a longer `CLAUDE.md`?** The audit created one holding only the pointer to this
   file. The rules a session most needs are in "Architecture & conventions" below and in `README.md`.
 
 ## Known issues
 - `README.md` "Known gaps", "Content" and the species counts are out of date (Next up 1).
-- `dist/` holds 226 numbered duplicate files and folders (Next up 3).
 - Formspree's free tier rejects contact-form submissions over its monthly cap (`src/pages/contact.astro`).
 - `@astrojs/react` is pinned to v3 with React 18 because the site is on Astro 4. Upgrading the integration
   alone breaks `astro dev` on `/plants`.
@@ -85,6 +68,9 @@ PLANT_DB_PATH=~/Documents/NextSteppe/plant-system npm run sync:plants    # re-de
 - `SECURITY.md` explains the CSP and headers; `docs/cloudflare-access.md` is the Access setup.
 
 ## Recent changes (last 4 weeks)
+- 2026-11-30: Database synced at plant-system 2b82cc1: Blanket Flower (#116) is live with its photograph.
+- 2026-11-30: Housekeeping: `dist/` rebuilt without numbered duplicates; all merged branches deleted; the two
+  unrelated remote branches deleted after a bundle was saved to `../_archive/2026-11-30/`.
 - 2026-11-30: A mature-form silhouette on every species page and every plant browser card;
   `sync:plants` now ends by redrawing them; `test/silhouettes.test.mjs` guards them; README documents them.
 - 2026-11-05: Services, Projects and Community pages added (`marketing-pages`, merged).
